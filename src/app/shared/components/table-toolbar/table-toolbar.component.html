@@ -1,0 +1,24 @@
+<form class="toolbar" (ngSubmit)="onSubmit()">
+  <div class="left-group">
+    @if (showSearch()) {
+      <div class="search-wrap">
+        <app-icon name="search" size="xs" customClass="search-icon" />
+        <input
+          name="search"
+          type="search"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="onInput($event)"
+          [placeholder]="placeholder()"
+          [attr.aria-label]="placeholder()"
+        />
+      </div>
+    }
+    <ng-content select="[filters]"></ng-content>
+  </div>
+  <div class="right-group">
+    @if (count()) {
+      <span class="count-label">{{ count() }}</span>
+    }
+    <ng-content select="[actions]"></ng-content>
+  </div>
+</form>

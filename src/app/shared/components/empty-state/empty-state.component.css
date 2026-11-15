@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.empty-state {
+  padding: 32px 16px;
+  text-align: left;
+  color: #71717A;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.empty-text {
+  color: #71717A;
+}
+
+.empty-action {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #0F6F6C;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+.empty-action:hover {
+  color: #0C615E;
+}

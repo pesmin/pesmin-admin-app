@@ -1,0 +1,19 @@
+<div class="toast-container" aria-live="polite" aria-atomic="true">
+  @for (t of toasts(); track t.id) {
+    <div class="toast-item" [class]="'toast-' + t.type" role="status">
+      <div class="toast-content">
+        @if (t.type === 'success') {
+          <app-icon name="check-circle" size="xs" />
+        } @else if (t.type === 'danger') {
+          <app-icon name="alert-circle" size="xs" />
+        } @else {
+          <app-icon name="info" size="xs" />
+        }
+        <span class="toast-text">{{ t.message }}</span>
+      </div>
+      <button type="button" class="toast-close" (click)="dismiss(t.id)" aria-label="Dismiss notification">
+        <app-icon name="x" size="xs" />
+      </button>
+    </div>
+  }
+</div>

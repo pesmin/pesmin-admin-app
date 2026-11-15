@@ -1,0 +1,14 @@
+:host { display: block; }
+.stack { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; }
+.stack.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); padding: 0; }
+.shimmer {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #f1f3f5 25%, #e4e4e7 37%, #f1f3f5 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+.row { height: 38px; }
+.card { height: 84px; border-radius: 12px; }
+.title { height: 24px; width: 40%; }
+.text { height: 14px; }
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }

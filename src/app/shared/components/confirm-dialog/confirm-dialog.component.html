@@ -1,0 +1,50 @@
+@if (isOpen()) {
+  <div class="dialog-overlay" (click)="cancel()" aria-hidden="true"></div>
+  <div class="dialog-modal" role="dialog" aria-modal="true" [attr.aria-label]="title()">
+    <header class="dialog-header">
+      <div class="dialog-title-wrap">
+        <h3>{{ title() }}</h3>
+      </div>
+      <button type="button" class="dialog-close" (click)="cancel()" aria-label="Close dialog" [disabled]="loading()">
+        <app-icon name="x" size="sm" />
+      </button>
+    </header>
+
+    <div class="dialog-body">
+      @if (message()) {
+        <p class="dialog-msg">{{ message() }}</p>
+      }
+      <ng-content></ng-content>
+
+      @if (requireConfirmationText()) {
+        <div class="confirm-input-wrap">
+          <label for="confirm-text-input">
+            Type <span class="confirm-phrase">{{ requireConfirmationText() }}</span> to confirm:
+          </label>
+          <input
+            id="confirm-text-input"
+            type="text"
+            [ngModel]="typedValue()"
+            (ngModelChange)="typedValue.set($event)"
+            [placeholder]="requireConfirmationText()!"
+            autocomplete="off"
+          />
+        </div>
+      }
+    </div>
+
+    <footer class="dialog-footer">
+      <app-button variant="secondary" size="md" [disabled]="loading()" (clicked)="cancel()">
+        {{ cancelText() }}
+      </app-button>
+      <app-button
+        [variant]="confirmVariant()"
+        size="md"
+        [loading]="loading()"
+        [disabled]="!canConfirm()"
+        (clicked)="confirm()">
+        {{ confirmText() }}
+      </app-button>
+    </footer>
+  </div>
+}

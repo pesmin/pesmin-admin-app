@@ -1,0 +1,24 @@
+@if (isOpen()) {
+  <div class="drawer-overlay" (click)="close()" aria-hidden="true"></div>
+  <aside class="drawer-panel" [style.width]="width()" role="dialog" aria-modal="true" [attr.aria-label]="title()">
+    <header class="drawer-header">
+      <div class="drawer-title-wrap">
+        <h2>{{ title() }}</h2>
+        @if (subtitle()) {
+          <p>{{ subtitle() }}</p>
+        }
+      </div>
+      <button type="button" class="drawer-close" (click)="close()" aria-label="Close drawer">
+        <app-icon name="x" size="sm" />
+      </button>
+    </header>
+
+    <div class="drawer-body custom-scrollbar">
+      <ng-content></ng-content>
+    </div>
+
+    <footer class="drawer-footer">
+      <ng-content select="[footer]"></ng-content>
+    </footer>
+  </aside>
+}

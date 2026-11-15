@@ -1,0 +1,8 @@
+<div class="empty-state">
+  <span class="empty-text">{{ message() }}</span>
+  @if (actionText()) {
+    <button type="button" class="empty-action" (click)="onAction()">
+      {{ actionText() }}
+    </button>
+  }
+</div>

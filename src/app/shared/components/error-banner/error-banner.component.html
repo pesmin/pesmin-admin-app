@@ -1,0 +1,7 @@
+<div class="error-banner" role="alert">
+  <app-icon name="alert-circle" size="sm" customClass="text-danger" />
+  <span class="error-text">{{ message() }}</span>
+  @if (retryable()) {
+    <button type="button" class="retry-btn" (click)="onRetry()">Retry</button>
+  }
+</div>

@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid #F1F3F5;
+  background-color: #FFFFFF;
+}
+
+.range-text {
+  font-size: 12px;
+  color: #71717A;
+  font-variant-numeric: tabular-nums;
+  margin-right: auto;
+}
+
+.btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

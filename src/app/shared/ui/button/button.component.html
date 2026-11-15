@@ -1,0 +1,19 @@
+<button
+  [type]="type()"
+  [class]="buttonClass()"
+  [disabled]="isEffectivelyDisabled()"
+  [attr.aria-label]="ariaLabel()"
+  (click)="handleClick($event)">
+  @if (loading()) {
+    <app-loading-spinner [size]="size() === 'lg' ? 'md' : 'xs'" />
+  }
+  <span class="btn-content" [class.invisible]="loading()">
+    @if (icon() && iconPosition() === 'left') {
+      <app-icon [name]="icon()!" [size]="iconSize()" />
+    }
+    <ng-content></ng-content>
+    @if (icon() && iconPosition() === 'right') {
+      <app-icon [name]="icon()!" [size]="iconSize()" />
+    }
+  </span>
+</button>

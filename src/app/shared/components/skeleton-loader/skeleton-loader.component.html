@@ -1,0 +1,5 @@
+<div class="stack" [class.cards]="variant() === 'card'" aria-hidden="true">
+  @for (i of items(); track i) {
+    <div class="shimmer" [class.row]="variant() === 'table-row'" [class.card]="variant() === 'card'" [class.title]="variant() === 'title'" [class.text]="variant() === 'text'"></div>
+  }
+</div>

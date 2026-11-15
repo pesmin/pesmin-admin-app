@@ -1,0 +1,128 @@
+:host {
+  display: contents;
+}
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(20, 36, 43, 0.45);
+  z-index: 60;
+  backdrop-filter: blur(1px);
+}
+
+.dialog-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90vw;
+  max-width: 440px;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #E4E4E7;
+  animation: popIn 140ms ease-out;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #F1F3F5;
+}
+
+.dialog-title-wrap h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0;
+}
+
+.dialog-close {
+  background: none;
+  border: 0;
+  padding: 4px;
+  border-radius: 6px;
+  color: #71717A;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog-close:hover {
+  background-color: #F1F3F5;
+  color: #18181B;
+}
+
+.dialog-body {
+  padding: 20px;
+  font-size: 13px;
+  color: #52525B;
+  line-height: 1.5;
+}
+
+.dialog-msg {
+  margin: 0 0 14px 0;
+}
+
+.confirm-input-wrap {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.confirm-input-wrap label {
+  font-size: 11px;
+  color: #71717A;
+}
+
+.confirm-phrase {
+  font-family: var(--font-mono, monospace);
+  font-weight: 600;
+  color: #18181B;
+  background-color: #F4F4F5;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.confirm-input-wrap input {
+  height: 34px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-family: var(--font-mono, monospace);
+  border: 1px solid #E4E4E7;
+  border-radius: 8px;
+  outline: none;
+}
+
+.confirm-input-wrap input:focus {
+  border-color: #0F6F6C;
+  box-shadow: 0 0 0 2px rgba(15, 111, 108, 0.2);
+}
+
+.dialog-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #F1F3F5;
+  background-color: #FAFAFA;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

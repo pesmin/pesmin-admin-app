@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.error-banner {
+  background-color: #FEF3F2;
+  border: 1px solid #FECDCA;
+  color: #B42318;
+  font-size: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.error-text {
+  flex: 1;
+  color: #B42318;
+}
+
+.retry-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #B42318;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.retry-btn:hover {
+  color: #911D13;
+}

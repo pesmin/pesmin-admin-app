@@ -1,0 +1,13 @@
+<div class="pager">
+  @if (rangeLabel()) {
+    <span class="range-text">{{ rangeLabel() }}</span>
+  }
+  <div class="btn-group">
+    <app-button variant="secondary" size="sm" [disabled]="!hasPrev()" (clicked)="onPrev()">
+      Previous
+    </app-button>
+    <app-button variant="secondary" size="sm" [disabled]="!hasNext()" (clicked)="onNext()">
+      Next
+    </app-button>
+  </div>
+</div>
