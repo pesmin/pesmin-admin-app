@@ -57,3 +57,31 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Production API routing and Google sign-in
+
+Vercel must use `pesmin-admin-app` as the project root so the included `vercel.json`
+forwards `/api/*` to `https://app.pesmin.com/api/*` before the SPA fallback. Keep
+browser requests same-origin: the admin session is a host-only HttpOnly cookie.
+After deployment, signed-out `/api/v1/admin/me` must return **401 JSON**, not HTML.
+The upstream must be healthy and reachable from Vercel (including Cloudflare rules).
+
+Google admin login is configured on the **API**, never with a frontend client secret:
+
+```dotenv
+ADMIN_APP_URL=https://portal.pesmin.io.vn
+ADMIN_GOOGLE_REDIRECT_URL=https://portal.pesmin.io.vn/api/v1/admin/auth/google/callback
+```
+
+The API also requires its existing `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and
+`PEMI_SECRETS_KEY`. Register the exact admin callback above in the Google OAuth
+web client's Authorized redirect URIs; retain the ordinary customer callback.
+With Terraform, set `admin_app_url` after callback registration and refresh edge
+configuration using the existing deployment process. Apply API migrations 78/79
+before testing. Leaving both admin URL variables empty disables Google cleanly;
+password sign-in remains available.
+
+Only existing active `platform_admins` accounts can use Google, with authoritative
+Gmail/Workspace email identity and the existing MFA/lockout requirements. Google
+never creates an admin or assigns a role. Bootstrap credentials only insert a
+missing admin; they do not reset an existing account's password.

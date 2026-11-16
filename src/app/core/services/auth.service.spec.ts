@@ -31,6 +31,30 @@ describe('AuthService', () => {
     expect(auth.isAuthenticated()).toBe(false);
   });
 
+  it('starts Google sign-in without storing a token', () => {
+    let target = '';
+    auth.startGoogle().subscribe((url) => (target = url));
+    http.expectOne('/api/v1/admin/auth/google').flush({ data: { url: 'https://accounts.google.com/o/oauth2/v2/auth?state=test' } });
+    expect(target).toContain('https://accounts.google.com/');
+    expect(auth.isAuthenticated()).toBe(false);
+  });
+
+  it('rejects an invalid login envelope instead of accepting an empty session', () => {
+    let message = '';
+    auth.login('a@b.co', 'pw').subscribe({ error: (e: Error) => (message = e.message) });
+    http.expectOne('/api/v1/admin/auth/login').flush({});
+    expect(message).toContain('Sign in failed');
+    expect(auth.isAuthenticated()).toBe(false);
+  });
+
+  it('verifies Google MFA through the separate endpoint', () => {
+    auth.verifyGoogle('123456').subscribe();
+    const req = http.expectOne('/api/v1/admin/auth/google/mfa');
+    expect(req.request.body).toEqual({ code: '123456' });
+    req.flush({ data: { admin: { id: '1', email: 'a@b.co', display_name: 'A' } } });
+    expect(auth.isAuthenticated()).toBe(true);
+  });
+
   it('rejects wrong credentials and keeps the session empty', () => {
     let message = '';
     auth.login('a@b.co', 'pw').subscribe({ error: (e: Error) => (message = e.message) });

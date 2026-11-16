@@ -1,0 +1,9 @@
+.form { display: flex; flex-direction: column; gap: 16px; }
+.hint { margin: 0; color: var(--color-text-secondary); }
+.big { height: 42px; font-size: 14px; }
+.error { margin: 0; padding: 9px 12px; font-size: 12.5px; color: var(--color-brand-danger); background: #FEF3F2; border: 1px solid #FECDCA; border-radius: 6px; }
+.link { cursor: pointer; min-height: 36px; align-self: center; font-size: 12.5px; color: var(--color-teal-600); }
+.link:hover { text-decoration: underline; }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--color-text-secondary); font-size: 12px; margin: 0; }
+.divider::before, .divider::after { content: ''; height: 1px; background: var(--color-border-subtle); flex: 1; }
+.link:focus-visible { outline: 2px solid var(--color-teal-600); outline-offset: 3px; }
