@@ -7,6 +7,9 @@ import {
   AdminSessionInfo,
   AdminStats,
   AdminTicketNote,
+  Incident,
+  IncidentListResponse,
+  IncidentStatus,
   AdminUser,
   AdminUserDetail,
   AdminWorkspace,
@@ -239,6 +242,31 @@ export class AdminApiService {
 
   updateFeedbackStatus(id: string, status: string): Observable<void> {
     return this.http.patch(`${this.base}/feedback/${id}/status`, { status }).pipe(map(() => undefined));
+  }
+
+  incidents(status: string, limit = 20, offset = 0): Observable<IncidentListResponse> {
+    const params = new HttpParams().set('status', status).set('limit', limit).set('offset', offset);
+    return this.http
+      .get<ApiEnvelope<IncidentListResponse>>(`${this.base}/incidents`, { params })
+      .pipe(map((r) => r.data ?? { items: [], total: 0, active: 0 }));
+  }
+
+  incident(id: string): Observable<Incident> {
+    return this.http.get<ApiEnvelope<Incident>>(`${this.base}/incidents/${id}`).pipe(map((r) => r.data as Incident));
+  }
+
+  setIncidentStatus(id: string, status: IncidentStatus): Observable<void> {
+    return this.http.patch(`${this.base}/incidents/${id}/status`, { status }).pipe(map(() => undefined));
+  }
+
+  setIncidentPriority(id: string, priority: TicketPriority): Observable<void> {
+    return this.http.patch(`${this.base}/incidents/${id}/priority`, { priority }).pipe(map(() => undefined));
+  }
+
+  assignIncident(id: string, assignedAdminId: string | null): Observable<void> {
+    return this.http
+      .patch(`${this.base}/incidents/${id}/assign`, { assigned_admin_id: assignedAdminId })
+      .pipe(map(() => undefined));
   }
 
   auditLogs(

@@ -29,6 +29,7 @@ const NAV: { title: string; items: NavItem[] }[] = [
       { path: '/workspaces', label: 'Workspaces', icon: 'building' },
       { path: '/users', label: 'Users', icon: 'users' },
       { path: '/support-tickets', label: 'Support', icon: 'ticket' },
+      { path: '/incidents', label: 'Incidents', icon: 'alert-triangle' },
     ],
   },
   {

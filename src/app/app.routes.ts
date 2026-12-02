@@ -64,6 +64,11 @@ export const routes: Routes = [
         title: 'pesmin. admin | Support tickets',
       },
       {
+        path: 'incidents',
+        loadComponent: () => import('./features/incidents').then((m) => m.IncidentsComponent),
+        title: 'pesmin. admin | Incidents',
+      },
+      {
         path: 'audit',
         loadComponent: () => import('./features/audit').then((m) => m.AdminAuditComponent),
         title: 'pesmin. admin | Audit logs',
