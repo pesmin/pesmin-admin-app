@@ -277,3 +277,33 @@ export interface Growth {
   inactive_paid: { workspace_id: string; workspace_name: string; plan: string; last_active_at?: string }[];
   signup_spike: { last_24h: number; daily_avg_14d: number; is_spike: boolean };
 }
+
+export type IncidentStatus = 'open' | 'investigating' | 'resolved' | 'ignored';
+
+/** One kind of server error and how often it happened. It never names a user or workspace. */
+export interface Incident {
+  id: string;
+  method: string;
+  route: string;
+  status_code: number;
+  kind: 'http_error' | 'panic';
+  message: string;
+  stack?: string;
+  last_request_id: string;
+  app_version: string;
+  environment: string;
+  occurrences: number;
+  first_seen_at: string;
+  last_seen_at: string;
+  status: IncidentStatus;
+  priority: TicketPriority;
+  assigned_admin_id?: string | null;
+  assigned_to?: string;
+  resolved_at?: string | null;
+}
+
+export interface IncidentListResponse {
+  items: Incident[];
+  total: number;
+  active: number;
+}
