@@ -1,0 +1,44 @@
+name: Security
+
+# Looks for secrets in the history and for known holes in what we use. Apart from the checks, so that a hole somebody publishes
+# today does not keep a repair from reaching production; a failure on main opens an issue where watch.yml is set up.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    name: Secrets and packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: No secrets in any commit
+        run: |
+          curl -fsSL -o /tmp/gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          /tmp/gitleaks git --redact --no-banner
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: always()
+        with:
+          node-version: 22
+      - name: Known holes in what reaches people
+        if: always()
+        run: npm audit --omit=dev --audit-level=high
+      - name: Known holes in the tools developers use (tells, does not fail)
+        if: always()
+        run: npm audit --audit-level=high || echo "::warning::A tool used for development has a known hole. Production does not contain it."
