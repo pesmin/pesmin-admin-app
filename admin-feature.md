@@ -130,7 +130,7 @@ Chia theo mức cần thiết. Mọi mục đều **chỉ dùng dữ liệu tổ
 - Phân khúc theo quốc gia/locale/múi giờ, plan, quy mô workspace.
 
 **A5. Sức khoẻ hệ thống**
-- Trạng thái API, DB, Redis/queue, resource-service, pemi-agent, email gửi; tỉ lệ lỗi 5xx, p95 latency, hàng đợi job.
+- Trạng thái API, DB, Redis/queue, pemi-agent, email gửi; tỉ lệ lỗi 5xx, p95 latency, hàng đợi job.
 - Chi phí AI/PEMI theo workspace (token/phút – chỉ số lượng, không nội dung) để kiểm soát biên lợi nhuận.
 - Storage tổng, workspace dùng nhiều nhất, tăng trưởng/ngày.
 - Liên kết sang Grafana/Sentry thay vì tự dựng lại.
