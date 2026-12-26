@@ -58,6 +58,12 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
 
+## Deployment
+
+A push to `main` runs the checks, then `.github/workflows/ci.yml` builds and deploys to Vercel production.
+Vercel's Git deployments are disabled in `vercel.json`. The repository needs the Actions secrets
+`VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`. To roll back, promote an earlier deployment in Vercel.
+
 ## Production API routing and Google sign-in
 
 Vercel must use `pesmin-admin-app` as the project root so the included `vercel.json`

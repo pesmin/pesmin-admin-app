@@ -32,3 +32,37 @@ jobs:
         run: npm test -- --watch=false
       - name: Production build
         run: npm run build
+
+  # Vercel's own Git deployments are off (vercel.json). Deploying with the owner's token lets any teammate ship from main.
+  deploy:
+    name: Deploy to production
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm install --global vercel@69.10.0
+      - name: Pull production settings
+        run: vercel pull --yes --environment=production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: Build
+        run: vercel build --prod
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      # The CLI reports the commit author from .git, and a Hobby project refuses authors other than its owner.
+      - name: Upload the build without Git metadata
+        run: |
+          rm -rf .git
+          vercel deploy --prebuilt --prod --meta githubCommitSha="$GITHUB_SHA"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: The site answers
+        run: curl -fsS --retry 5 --retry-delay 5 --retry-all-errors -o /dev/null https://portal.pesmin.io.vn/
